@@ -42,4 +42,4 @@ replaces it with its own.
   database.
 - `tests/database_conformance.rs` runs core's database checks over every statement and
   the `template` schema.
-- `docker build --target check .` runs the gate.
+- `docker build --target check .` is a recommended option for component checks.

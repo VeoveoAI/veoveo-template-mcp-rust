@@ -7,13 +7,13 @@ identity the Hub forwards, and stores its state through
 [veoveo-core](https://github.com/VeoveoAI/veoveo-core). Components couple
 only through contracts, conformance suites and the `rust-version` of the crates they
 compile from other repositories, so each repository keeps its own image, toolchain
-and gate configuration current.
+and check configuration current.
 
 ## Contents
 
 | Path | Purpose |
 |---|---|
-| `Dockerfile` | The `dev` environment, the `check` gate, the release `build` and the `runtime` image |
+| `Dockerfile` | The `dev` environment, the `check` stage, the release `build` and the `runtime` image |
 | `env/profile.d/rust.sh` | Toolchain variables for login shells inside the environment |
 | `rust-toolchain.toml`, `rustfmt.toml`, `clippy.toml` | The pinned toolchain and code rules |
 | `deny.toml` | Dependency licenses, advisories, bans and allowed sources |
@@ -109,7 +109,9 @@ docker build --target runtime -t <repository>:<version> \
   --build-arg VERSION=<version> --build-arg REVISION="$(git rev-parse HEAD)" .
 ```
 
-## Gate
+## Checks
+
+Docker is a recommended option for running component checks.
 
 ```sh
 docker build --target check .
